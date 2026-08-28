@@ -9,6 +9,7 @@ const LINKEDIN_ANDROID_INTENT =
   `intent://in/${LINKEDIN_PROFILE}#Intent;package=com.linkedin.android;scheme=linkedin;` +
   `S.browser_fallback_url=${encodeURIComponent(LINKEDIN_URL)};end`;
 
+// Temporary: redirects to LinkedIn until the real linktree page is built here.
 export default function ConnectPage() {
   useEffect(() => {
     const ua = navigator.userAgent;
