@@ -1,19 +1,18 @@
 import Link from "next/link";
-import TerminalWindow, { Prompt } from "@/components/TerminalWindow";
+import Landscape from "@/components/Landscape";
 
 export default function NotFound() {
   return (
-    <main className="flex flex-1 items-center justify-center px-4 py-20 sm:px-6">
-      <TerminalWindow title="aryan@winter: ~" className="rise w-full max-w-lg">
-        <div className="space-y-4 p-6">
-          <h1 className="headline font-mono text-5xl font-bold">404</h1>
-          <Prompt command="cd ./this-page" />
-          <p className="font-mono text-sm text-ember">No such file or directory — this trail is snowed under.</p>
-          <Link href="/" className="btn btn-primary">
-            cd ~ (back home)
-          </Link>
-        </div>
-      </TerminalWindow>
+    <main className="flex min-h-svh flex-1 flex-col items-center text-center">
+      <div className="flex flex-1 flex-col items-center justify-center px-6 py-12">
+        <p className="label mb-5">404</p>
+        <h1 className="rise mb-5 text-6xl font-light sm:text-8xl">Lost in the snow.</h1>
+        <p className="mb-10 text-slate">This page doesn&rsquo;t exist.</p>
+        <Link href="/" className="btn">
+          Return home
+        </Link>
+      </div>
+      <Landscape className="h-[28svh] min-h-32 shrink-0" />
     </main>
   );
 }

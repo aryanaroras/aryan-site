@@ -50,9 +50,9 @@ export default function QrConnectPage() {
   }, []);
 
   return (
-    <p className="mt-[40svh] px-4 text-center font-mono text-sm text-mute">
+    <p className="mt-[40svh] px-4 text-center font-serif text-xl text-slate">
       Redirecting to{" "}
-      <a href={LINKEDIN_URL} className="text-ice underline underline-offset-4">
+      <a href={LINKEDIN_URL} className="text-ink underline underline-offset-4">
         LinkedIn
       </a>
       ...

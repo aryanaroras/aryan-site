@@ -20,10 +20,10 @@ export default function CopyButton({ value }: { value: string }) {
     }
   }
 
-  const label = { idle: "copy", copied: "copied ✓", failed: "copy failed" }[status];
+  const label = { idle: "Copy address", copied: "Copied", failed: "Couldn’t copy" }[status];
 
   return (
-    <button type="button" onClick={copy} className="btn btn-ghost min-w-28" aria-label={`Copy ${value}`}>
+    <button type="button" onClick={copy} className="label min-h-10 px-3 transition-colors hover:text-ember">
       <span aria-live="polite">{label}</span>
     </button>
   );

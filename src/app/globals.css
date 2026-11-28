@@ -1,41 +1,35 @@
 @import "tailwindcss";
 
-/* Winter night palette — every colour the site uses comes from here. */
+/* A winter morning on paper — every colour the site uses comes from here. */
 :root {
-  --night: #050b18;
-  --night-soft: #0a1428;
-  --frost: #0d1a30;
-  --ink: #eaf4ff;
-  --mute: #9fb3cc;
-  --faint: #7d93af;
-  --edge: rgba(165, 214, 255, 0.16);
-  --ice: #8fdcff;
-  --aurora: #6ef2c4;
-  --lilac: #b9a8ff;
-  --ember: #ffcf7d;
+  --paper: #f5f3ee;
+  --snow: #fcfbf8;
+  --mist: #e3e9ee;
+  --ink: #17263a;
+  --slate: #465a70;
+  --faint: #596a7d;
+  --line: rgba(23, 38, 58, 0.14);
+  --ember: #9a4a2e;
 }
 
 @theme inline {
-  --color-night: var(--night);
-  --color-night-soft: var(--night-soft);
-  --color-frost: var(--frost);
+  --color-paper: var(--paper);
+  --color-snow: var(--snow);
+  --color-mist: var(--mist);
   --color-ink: var(--ink);
-  --color-mute: var(--mute);
+  --color-slate: var(--slate);
   --color-faint: var(--faint);
-  --color-edge: var(--edge);
-  --color-ice: var(--ice);
-  --color-aurora: var(--aurora);
-  --color-lilac: var(--lilac);
+  --color-line: var(--line);
   --color-ember: var(--ember);
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-code), ui-monospace, "Cascadia Code", Consolas, monospace;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-serif: var(--font-display), "Cormorant Garamond", Georgia, serif;
   --font-crafted: var(--font-script), cursive;
 }
 
 @layer base {
   html {
-    background: var(--night);
-    color-scheme: dark;
+    background: var(--paper);
+    color-scheme: light;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -46,197 +40,96 @@
     font-family: var(--font-sans);
   }
 
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
   section[id],
   footer[id] {
-    scroll-margin-top: 4.5rem;
+    scroll-margin-top: 4rem;
   }
 
   :focus-visible {
-    outline: 2px solid var(--ice);
-    outline-offset: 3px;
+    outline: 2px solid var(--ember);
+    outline-offset: 4px;
   }
 
   ::selection {
-    background: var(--ice);
-    color: var(--night);
-  }
-
-  * {
-    scrollbar-color: rgba(143, 220, 255, 0.35) transparent;
+    background: var(--ink);
+    color: var(--snow);
   }
 }
 
 @layer components {
-  /* Frosted card. Deliberately no backdrop-filter: blurring dozens of cards over
-     an animated canvas is what makes phones and tablets stutter. */
-  .frost {
-    background: linear-gradient(165deg, rgba(16, 33, 60, 0.86), rgba(7, 15, 32, 0.9));
-    border: 1px solid var(--edge);
-    box-shadow:
-      inset 0 1px 0 rgba(234, 244, 255, 0.07),
-      0 24px 60px -32px rgba(0, 0, 0, 0.8);
-  }
-
-  .lift {
-    transition:
-      transform 0.25s ease,
-      border-color 0.25s ease,
-      box-shadow 0.25s ease;
-  }
-
-  @media (hover: hover) {
-    .lift:hover {
-      transform: translateY(-4px);
-      border-color: rgba(143, 220, 255, 0.45);
-      box-shadow:
-        inset 0 1px 0 rgba(234, 244, 255, 0.1),
-        0 24px 60px -28px rgba(143, 220, 255, 0.35);
-    }
+  /* Small spaced capitals: the one recurring label style. */
+  .label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--faint);
   }
 
   .btn {
     display: inline-flex;
-    min-height: 2.75rem;
+    min-height: 3rem;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    border-radius: 0.6rem;
-    border: 1px solid var(--edge);
-    padding: 0.65rem 1.15rem;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.7rem 1.75rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
     transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      color 0.2s ease;
+      background-color 0.3s ease,
+      color 0.3s ease;
   }
 
-  .btn-primary {
-    background: var(--ice);
-    border-color: var(--ice);
-    color: var(--night);
-    font-weight: 600;
-  }
-
-  .btn-primary:hover {
+  .btn:hover {
     background: var(--ink);
-    border-color: var(--ink);
+    color: var(--snow);
   }
 
-  .btn-ghost {
-    background: rgba(13, 26, 48, 0.8);
-    color: var(--ink);
-  }
-
-  .btn-ghost:hover {
-    border-color: var(--ice);
-    color: var(--ice);
-  }
-
-  .headline {
-    background: linear-gradient(180deg, #ffffff 10%, #cfeaff 45%, var(--ice) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 22px rgba(143, 220, 255, 0.25));
-  }
-
-  .cursor {
+  .link {
     display: inline-block;
-    width: 0.55ch;
-    height: 1em;
-    margin-left: 0.15ch;
-    vertical-align: -0.12em;
-    background: var(--ice);
-    animation: blink 1.1s steps(1) infinite;
+    padding-block: 0.5rem;
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.3rem) / 100% 1px no-repeat;
+    transition:
+      color 0.3s ease,
+      background-size 0.3s ease;
   }
-}
 
-/* ---------- Scenery ---------- */
-
-.sky {
-  background:
-    radial-gradient(120% 70% at 50% 108%, rgba(76, 128, 190, 0.28), transparent 60%),
-    linear-gradient(180deg, #030713 0%, var(--night) 40%, #0b1b35 100%);
-}
-
-.stars {
-  background-image:
-    radial-gradient(1px 1px at 20px 30px, rgba(255, 255, 255, 0.8), transparent 100%),
-    radial-gradient(1px 1px at 140px 90px, rgba(255, 255, 255, 0.55), transparent 100%),
-    radial-gradient(1.5px 1.5px at 230px 40px, rgba(207, 234, 255, 0.7), transparent 100%),
-    radial-gradient(1px 1px at 90px 180px, rgba(255, 255, 255, 0.45), transparent 100%),
-    radial-gradient(1px 1px at 270px 210px, rgba(255, 255, 255, 0.6), transparent 100%);
-  background-size: 310px 260px;
-  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 75%);
-  mask-image: linear-gradient(180deg, #000 30%, transparent 75%);
-}
-
-.aurora {
-  position: absolute;
-  top: -25vh;
-  left: -25vw;
-  width: 150vw;
-  height: 75vh;
-  background:
-    radial-gradient(40% 35% at 30% 55%, rgba(110, 242, 196, 0.2), transparent 70%),
-    radial-gradient(35% 28% at 62% 45%, rgba(143, 220, 255, 0.18), transparent 70%),
-    radial-gradient(30% 32% at 80% 62%, rgba(185, 168, 255, 0.16), transparent 70%);
-  animation: drift 24s ease-in-out infinite alternate;
+  .link:hover {
+    color: var(--ember);
+    background-size: 35% 1px;
+  }
 }
 
 /* ---------- Motion ---------- */
 
 .rise {
-  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .reveal {
   transition:
-    opacity 0.6s ease,
-    translate 0.6s ease,
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    opacity 0.9s ease,
+    translate 0.9s ease;
 }
 
 .reveal[data-reveal="pending"] {
   opacity: 0;
-  translate: 0 22px;
-}
-
-.loader {
-  animation: sweep 2.2s ease-in-out infinite;
+  translate: 0 18px;
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
-  }
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes drift {
-  from {
-    transform: translate3d(-4vw, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(5vw, 4vh, 0) scale(1.08);
-  }
-}
-
-@keyframes sweep {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(350%);
+    transform: translateY(14px);
   }
 }
 

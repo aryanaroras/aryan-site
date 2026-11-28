@@ -36,40 +36,41 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-edge bg-night/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="#top" onClick={() => setOpen(false)} className="py-3 font-mono text-sm font-bold whitespace-nowrap text-ink">
-          <span aria-hidden="true" className="mr-2 text-ice">
-            ❄
-          </span>
-          ARORA<span className="text-ice">_OS</span>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/90 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6">
+        <a
+          href="#top"
+          onClick={() => setOpen(false)}
+          className="py-2 font-serif text-2xl whitespace-nowrap italic"
+        >
+          {profile.name}
         </a>
 
-        <nav aria-label="Sections" className="hidden h-full items-stretch lg:flex">
+        <nav aria-label="Sections" className="hidden h-full items-stretch gap-8 lg:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               aria-current={active === link.href ? "location" : undefined}
-              className="flex items-center border-b-2 border-transparent px-3.5 whitespace-nowrap font-mono text-xs text-mute transition-colors hover:text-ink aria-[current]:border-ice aria-[current]:text-ice"
+              className="flex items-center border-b border-transparent text-sm whitespace-nowrap text-slate transition-colors hover:text-ink aria-[current]:border-ink aria-[current]:text-ink"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <a href={`mailto:${profile.email}`} className="btn btn-ghost hidden !min-h-10 lg:inline-flex">
-          Transmit {"//"}
+        <a href={`mailto:${profile.email}`} className="link hidden text-sm lg:inline-block">
+          Transmit
         </a>
 
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="btn btn-ghost !px-3 lg:hidden"
+          className="label -mr-3 min-h-11 px-3 !text-ink lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
         >
-          <span aria-hidden="true">{open ? "✕" : "≡"}</span> menu
+          {open ? "Close" : "Menu"}
         </button>
       </div>
 
@@ -77,28 +78,21 @@ export default function Navbar() {
         <nav
           id="mobile-nav"
           aria-label="Sections"
-          className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-edge bg-night px-4 py-3 sm:px-6 lg:hidden"
+          className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-line bg-paper px-6 pt-2 pb-6 lg:hidden"
         >
-          {navLinks.map((link, i) => (
+          {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
               aria-current={active === link.href ? "location" : undefined}
-              className="flex items-center gap-4 rounded-md px-3 py-3 font-mono text-sm text-mute hover:bg-frost hover:text-ink aria-[current]:text-ice"
+              className="block border-b border-line py-3 font-serif text-2xl aria-[current]:italic"
             >
-              <span aria-hidden="true" className="text-xs text-faint">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               {link.label}
             </a>
           ))}
-          <a
-            href={`mailto:${profile.email}`}
-            onClick={() => setOpen(false)}
-            className="btn btn-primary mt-2 w-full"
-          >
-            Transmit {"//"}
+          <a href={`mailto:${profile.email}`} onClick={() => setOpen(false)} className="btn mt-6 w-full">
+            Transmit
           </a>
         </nav>
       )}

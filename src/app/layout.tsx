@@ -1,16 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Great_Vibes, JetBrains_Mono } from "next/font/google";
+import { Cormorant_Garamond, Geist, Great_Vibes } from "next/font/google";
+import Snowfall from "@/components/Snowfall";
 import SnowToggle from "@/components/SnowToggle";
-import WinterBackground from "@/components/WinterBackground";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bodyFont = Geist({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
-const codeFont = JetBrains_Mono({
-  variable: "--font-code",
+const displayFont = Cormorant_Garamond({
+  variable: "--font-display",
+  weight: ["300", "400", "500"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
 });
 
@@ -35,8 +37,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050b18",
-  colorScheme: "dark",
+  themeColor: "#f5f3ee",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -48,7 +50,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${codeFont.variable} ${craftedScript.variable} h-full antialiased`}
+      className={`${bodyFont.variable} ${displayFont.variable} ${craftedScript.variable} h-full antialiased`}
     >
       <head>
         {/*
@@ -72,7 +74,7 @@ export default function RootLayout({
         <meta name="referrer" content="strict-origin-when-cross-origin" />
       </head>
       <body className="flex min-h-full flex-col">
-        <WinterBackground />
+        <Snowfall />
         {children}
         <SnowToggle />
       </body>
