@@ -1,50 +1,43 @@
-"use client";
-
-import { motion } from "framer-motion";
+import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { blogPosts } from "@/lib/data";
 
 export default function BlogSection() {
   return (
-    <section id="insights" className="relative px-6 py-24 sm:py-32">
+    <section id="insights" className="relative px-4 py-20 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
+          file="insights.md"
           eyebrow="Transmission log"
           title="Insights & write-ups."
           description="Technical notes from the field — security audits, autonomous systems, and the engineering behind them."
         />
 
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 [column-fill:_balance]">
+        <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
           {blogPosts.map((post, i) => (
-            <motion.article
+            <Reveal
+              as="article"
               key={post.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: "easeOut" }}
-              whileHover={{ y: -8, scale: 1.015 }}
-              className={`panel panel-glow group mb-5 break-inside-avoid rounded-2xl p-6 cursor-default ${
-                post.size === "tall" ? "py-10" : ""
+              delay={(i % 3) * 0.08}
+              className={`frost lift mb-5 break-inside-avoid rounded-xl px-5 sm:px-6 ${
+                post.size === "tall" ? "py-9" : "py-6"
               }`}
             >
-              <div className="flex items-center justify-between mb-4">
-                <span className="rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-glow-cyan/90">
-                  {post.tag}
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-slate-500">
-                  {post.readTime}
-                </span>
+              <div className="mb-4 flex items-center justify-between gap-3 font-mono text-[11px]">
+                <span className="rounded-md border border-edge px-2.5 py-1 text-ice">{post.tag}</span>
+                <span className="text-faint">{post.readTime}</span>
               </div>
 
-              <h3 className="text-lg font-semibold text-slate-50 mb-3 leading-snug transition-colors group-hover:text-glow-cyan">
+              <h3 className="mb-3 font-mono text-base leading-snug font-bold text-ink">
+                <span aria-hidden="true" className="mr-2 text-aurora">
+                  ##
+                </span>
                 {post.title}
               </h3>
-              <p className="text-sm text-slate-400 leading-relaxed">{post.excerpt}</p>
+              <p className="text-sm leading-relaxed text-mute">{post.excerpt}</p>
 
-              <span className="mt-5 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-widest text-slate-500 transition-colors group-hover:text-slate-200">
-                Read log →
-              </span>
-            </motion.article>
+              <p className="mt-5 font-mono text-[11px] text-faint">Read log →</p>
+            </Reveal>
           ))}
         </div>
       </div>

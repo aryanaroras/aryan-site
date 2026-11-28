@@ -1,6 +1,15 @@
 // Central content store. Swap placeholder copy for real data as it becomes available —
 // components read from here, so this is the only file most future edits need to touch.
 
+// Public homepage ("/"). The full portfolio below lives at "/m".
+export const landing = {
+  banner: "Site under construction — projects uploading",
+  headline: ["Silent in the network.", "Autonomous in the air."],
+  name: "Aryan Arora",
+  role: "Final year engineering student · VIT Vellore",
+  email: "aryanarora.connect@gmail.com",
+};
+
 export const profile = {
   name: "Aryan Arora",
   handle: "@aryanaroras",

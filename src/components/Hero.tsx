@@ -1,108 +1,85 @@
-"use client";
-
-import { motion, type Variants } from "framer-motion";
 import Typewriter from "./Typewriter";
+import TerminalWindow, { Prompt } from "./TerminalWindow";
 import { profile } from "@/lib/data";
 
-const container: Variants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.08, delayChildren: 1.1 },
-  },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-};
+const delay = (seconds: number) => ({ animationDelay: `${seconds}s` });
 
 export default function Hero() {
   return (
-    <section id="top" className="relative flex min-h-screen flex-col justify-center px-6 pt-28 pb-20">
-      <div className="mx-auto w-full max-w-6xl">
-        <motion.p
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="font-mono text-xs uppercase tracking-[0.4em] text-glow-cyan/80 mb-6"
-        >
-          {"// Operator identified"}
-        </motion.p>
+    <section id="top" className="relative flex min-h-svh flex-col justify-center px-4 pt-28 pb-20 sm:px-6">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
+        <div className="min-w-0">
+          <p className="rise mb-5 font-mono text-xs text-ice sm:text-sm">{"// Operator identified"}</p>
 
-        <h1 className="font-mono text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-slate-50 mb-8">
-          {profile.name.toUpperCase()}
-        </h1>
+          <h1
+            style={delay(0.08)}
+            className="rise headline mb-6 font-mono text-[clamp(2.25rem,8vw,4rem)] leading-tight font-bold tracking-tight uppercase"
+          >
+            {profile.name}
+          </h1>
 
-        <div className="min-h-[3.5em] sm:min-h-[2.6em] text-2xl sm:text-4xl font-medium text-slate-200 mb-10 max-w-2xl">
-          <Typewriter lines={profile.taglineLines} />
+          <p className="mb-8 font-mono text-lg font-medium text-ink sm:text-2xl lg:text-[1.65rem]">
+            <Typewriter lines={profile.taglineLines} />
+          </p>
+
+          <ul style={delay(0.2)} className="rise mb-9 flex max-w-2xl flex-wrap gap-2">
+            {profile.tags.map((tag) => (
+              <li key={tag} className="rounded-md border border-edge bg-frost/90 px-3 py-1.5 font-mono text-xs text-mute">
+                <span aria-hidden="true" className="text-aurora">
+                  #
+                </span>{" "}
+                {tag}
+              </li>
+            ))}
+          </ul>
+
+          <div style={delay(0.32)} className="rise flex flex-wrap items-center gap-3">
+            <a href="#projects" className="btn btn-primary">
+              View Operations <span aria-hidden="true">→</span>
+            </a>
+            <a href={profile.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              {profile.handle}
+            </a>
+          </div>
         </div>
 
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="flex flex-wrap gap-2 mb-12 max-w-3xl"
-        >
-          {profile.tags.map((tag) => (
-            <motion.span
-              key={tag}
-              variants={item}
-              className="panel rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-slate-300"
-            >
-              {tag}
-            </motion.span>
-          ))}
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.6, duration: 0.6 }}
-          className="flex flex-wrap items-center gap-4"
-        >
-          <a
-            href="#projects"
-            className="panel panel-glow rounded-full px-6 py-3 font-mono text-sm uppercase tracking-widest text-glow-cyan hover:text-white transition-colors"
-          >
-            View Operations
-          </a>
-          <a
-            href={profile.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full px-6 py-3 font-mono text-sm uppercase tracking-widest text-slate-400 hover:text-slate-100 transition-colors"
-          >
-            {profile.handle}
-          </a>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 0.8 }}
-          className="mt-16 flex flex-wrap gap-3"
-        >
-          {profile.statusBar.map((s) => (
-            <div
-              key={s.label}
-              className="panel rounded-lg px-3 py-2 font-mono text-[11px] uppercase tracking-widest text-slate-400"
-            >
-              <span className="text-slate-500">{s.label} · </span>
-              <span className="text-glow-cyan">{s.value}</span>
+        <div style={delay(0.4)} className="rise min-w-0">
+          <TerminalWindow title="status.json — aryan@winter">
+            <div className="p-5 font-mono text-sm leading-7 sm:p-6">
+              <Prompt command="cat status.json" />
+              <dl className="mt-3">
+                <div aria-hidden="true" className="text-faint">
+                  {"{"}
+                </div>
+                {profile.statusBar.map((item, i) => (
+                  <div key={item.label} className="flex flex-wrap gap-x-2 pl-5">
+                    <dt className="text-ice">
+                      &quot;{item.label}&quot;<span className="text-faint">:</span>
+                    </dt>
+                    <dd className="text-aurora">
+                      &quot;{item.value}&quot;
+                      {i < profile.statusBar.length - 1 && <span className="text-faint">,</span>}
+                    </dd>
+                  </div>
+                ))}
+                <div aria-hidden="true" className="text-faint">
+                  {"}"}
+                </div>
+              </dl>
+              <p aria-hidden="true" className="mt-3 text-aurora">
+                $<span className="cursor" />
+              </p>
             </div>
-          ))}
-        </motion.div>
+          </TerminalWindow>
+        </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.4, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 font-mono text-[11px] uppercase tracking-[0.3em] text-slate-500"
+      <p
+        aria-hidden="true"
+        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 font-mono text-[11px] text-faint sm:block"
       >
         scroll ↓
-      </motion.div>
+      </p>
     </section>
   );
 }

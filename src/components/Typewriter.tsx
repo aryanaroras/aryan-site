@@ -2,70 +2,50 @@
 
 import { useEffect, useState } from "react";
 
-export default function Typewriter({
-  lines,
-  speed = 45,
-  lineDelay = 400,
-  startDelay = 300,
-  className,
-}: {
-  lines: string[];
-  speed?: number;
-  lineDelay?: number;
-  startDelay?: number;
-  className?: string;
-}) {
-  const [resolvedLines, setResolvedLines] = useState<string[]>(() => lines.map(() => ""));
-  const [activeLine, setActiveLine] = useState(0);
-  const [done, setDone] = useState(false);
+const SPEED = 45;
+const LINE_DELAY = 400;
+const START_DELAY = 300;
+
+export default function Typewriter({ lines }: { lines: string[] }) {
+  const total = lines.reduce((sum, line) => sum + line.length, 0);
+  const [typed, setTyped] = useState(0);
 
   useEffect(() => {
-    let cancelled = false;
-    const timeouts: ReturnType<typeof setTimeout>[] = [];
+    if (typed >= total) return;
 
-    function typeLine(lineIndex: number, charIndex: number) {
-      if (cancelled) return;
-      if (lineIndex >= lines.length) {
-        setDone(true);
-        return;
-      }
+    const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Pause a beat before the first character and between lines.
+    let boundary = 0;
+    const atLineEnd = lines.some((line) => (boundary += line.length) === typed);
+    const wait = instant ? 0 : typed === 0 ? START_DELAY : atLineEnd ? LINE_DELAY : SPEED;
 
-      const target = lines[lineIndex];
-      if (charIndex <= target.length) {
-        setResolvedLines((prev) => {
-          const next = [...prev];
-          next[lineIndex] = target.slice(0, charIndex);
-          return next;
-        });
-        const t = setTimeout(() => typeLine(lineIndex, charIndex + 1), speed);
-        timeouts.push(t);
-      } else {
-        setActiveLine(lineIndex + 1);
-        const t = setTimeout(() => typeLine(lineIndex + 1, 0), lineDelay);
-        timeouts.push(t);
-      }
-    }
+    const timer = setTimeout(() => setTyped(instant ? total : typed + 1), wait);
+    return () => clearTimeout(timer);
+  }, [typed, total, lines]);
 
-    const initial = setTimeout(() => typeLine(0, 0), startDelay);
-    timeouts.push(initial);
-
-    return () => {
-      cancelled = true;
-      timeouts.forEach(clearTimeout);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const offsets = lines.map((_, i) => lines.slice(0, i).reduce((sum, line) => sum + line.length, 0));
+  const found = lines.findIndex((line, i) => typed < offsets[i] + line.length);
+  const activeLine = found === -1 ? lines.length - 1 : found;
 
   return (
-    <span className={className}>
-      {resolvedLines.map((line, i) => (
-        <span key={i} className="block">
-          {line}
-          {activeLine === i && !done && (
-            <span className="ml-1 inline-block h-[0.9em] w-[2px] translate-y-[0.1em] animate-pulse bg-glow-cyan align-middle" />
-          )}
-        </span>
-      ))}
-    </span>
+    <>
+      <span className="sr-only">{lines.join(" ")}</span>
+      <span aria-hidden="true">
+        {lines.map((line, i) => {
+          const count = Math.max(0, Math.min(line.length, typed - offsets[i]));
+          return (
+            // The untyped remainder stays in the layout (invisible) so nothing
+            // below jumps while text appears or wraps.
+            <span key={line} className="block">
+              {line.slice(0, count)}
+              <span className="relative">
+                {i === activeLine && <span className="cursor absolute top-[0.1em] left-0 !ml-0" />}
+                <span className="invisible">{line.slice(count)}</span>
+              </span>
+            </span>
+          );
+        })}
+      </span>
+    </>
   );
 }

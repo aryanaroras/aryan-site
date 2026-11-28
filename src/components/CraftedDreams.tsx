@@ -1,42 +1,35 @@
-"use client";
-
-import { motion } from "framer-motion";
+import Reveal from "./Reveal";
 import { craftedDreams } from "@/lib/data";
 
 export default function CraftedDreams() {
   return (
-    <section id="crafted-dreams" className="relative px-6 py-24 sm:py-32">
+    <section id="crafted-dreams" className="relative px-4 py-20 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="panel panel-glow relative overflow-hidden rounded-3xl px-8 py-16 sm:px-16 sm:py-20 text-center"
-        >
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-fuchsia-500/10 via-transparent to-cyan-400/10" />
-          <div className="pointer-events-none absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-fuchsia-300/50 to-transparent" />
+        <Reveal className="frost relative overflow-hidden rounded-2xl px-5 py-14 text-center sm:px-16 sm:py-20">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-lilac/12 via-transparent to-aurora/10"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-1/2 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-ice/70 to-transparent"
+          />
 
-          <p className="relative font-mono text-xs uppercase tracking-[0.4em] text-glow-cyan/80 mb-6">
-            A different canvas //
-          </p>
+          <p className="relative mb-6 font-mono text-xs text-ice">A different canvas {"//"}</p>
 
-          <h2 className="font-crafted relative text-6xl sm:text-8xl leading-none text-slate-50 mb-6">
+          <h2 className="relative mb-6 font-crafted text-[clamp(3.25rem,13vw,6rem)] leading-none text-ink">
             {craftedDreams.name}
           </h2>
 
-          <p className="relative text-lg sm:text-xl text-slate-300 mb-4">{craftedDreams.tagline}</p>
-          <p className="relative max-w-xl mx-auto text-sm text-slate-400 leading-relaxed mb-10">
+          <p className="relative mb-4 text-lg text-ink sm:text-xl">{craftedDreams.tagline}</p>
+          <p className="relative mx-auto mb-10 max-w-xl text-sm leading-relaxed text-mute">
             {craftedDreams.description}
           </p>
 
-          <a
-            href="#contact"
-            className="relative inline-flex panel rounded-full px-6 py-3 font-mono text-xs uppercase tracking-widest text-slate-200 hover:text-glow-cyan transition-colors"
-          >
-            {craftedDreams.cta}
+          <a href="#contact" className="btn btn-ghost relative">
+            {craftedDreams.cta} <span aria-hidden="true">→</span>
           </a>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

@@ -49,9 +49,9 @@ export default function ConnectPage() {
   }, []);
 
   return (
-    <p style={{ fontFamily: "sans-serif", textAlign: "center", marginTop: "40vh" }}>
+    <p className="mt-[40svh] px-4 text-center font-mono text-sm text-mute">
       Redirecting to{" "}
-      <a href={LINKEDIN_URL} style={{ color: "#38bdf8" }}>
+      <a href={LINKEDIN_URL} className="text-ice underline underline-offset-4">
         LinkedIn
       </a>
       ...

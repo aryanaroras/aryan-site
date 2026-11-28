@@ -1,65 +1,59 @@
-"use client";
+import CopyButton from "@/components/CopyButton";
+import TerminalWindow, { Prompt } from "@/components/TerminalWindow";
+import { landing } from "@/lib/data";
 
-import { motion } from "framer-motion";
+const delay = (seconds: number) => ({ animationDelay: `${seconds}s` });
 
 export default function Home() {
   return (
-    <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-6 py-24 text-center">
-      <motion.div
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="panel mb-14 inline-flex items-center gap-2 rounded-full border-amber-400/30 px-5 py-2 font-mono text-[11px] uppercase tracking-[0.25em] text-amber-300 sm:text-xs"
-      >
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400 shadow-[0_0_10px_2px_rgba(251,191,36,0.6)]" />
-        Site under construction — projects uploading
-      </motion.div>
+    <main className="flex flex-1 flex-col items-center justify-center px-4 pt-6 pb-16 text-center sm:px-6">
+      <div className="rise frost mb-6 w-full max-w-md overflow-hidden rounded-lg sm:mb-8">
+        <p className="flex items-center justify-center gap-2.5 px-4 py-2.5 font-mono text-[11px] text-ember sm:text-xs">
+          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-ember" />
+          {landing.banner}
+        </p>
+        <div aria-hidden="true" className="h-0.5 overflow-hidden bg-ember/15">
+          <div className="loader h-full w-2/7 bg-ember" />
+        </div>
+      </div>
 
-      <motion.h1
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
-        className="max-w-5xl bg-gradient-to-b from-white via-cyan-100 to-cyan-400 bg-clip-text font-mono text-4xl leading-[1.1] font-bold tracking-tight text-transparent uppercase text-glow sm:text-6xl lg:text-7xl"
+      <h1
+        style={delay(0.1)}
+        className="rise headline max-w-5xl font-mono text-[clamp(1.9rem,7vw,4.25rem)] leading-[1.15] font-bold tracking-tight text-balance uppercase"
       >
-        Silent in the network.
-        <br />
-        Autonomous in the air.
-      </motion.h1>
+        <span className="block">{landing.headline[0]}</span>
+        <span className="block">{landing.headline[1]}</span>
+      </h1>
 
-      <motion.div
-        initial={{ opacity: 0, scaleX: 0 }}
-        animate={{ opacity: 1, scaleX: 1 }}
-        transition={{ duration: 0.8, delay: 0.6 }}
-        className="my-10 h-px w-40 bg-gradient-to-r from-transparent via-glow-cyan/60 to-transparent sm:w-64"
-      />
+      <div style={delay(0.25)} className="rise mt-7 w-full max-w-2xl sm:mt-8">
+        <TerminalWindow title="aryan@winter: ~">
+          <div className="space-y-4 p-5 sm:px-7 sm:py-6">
+            <div className="space-y-2">
+              <Prompt command="whoami" />
+              <h2 className="font-mono text-2xl font-bold text-ink sm:text-3xl">{landing.name}</h2>
+            </div>
 
-      <motion.h2
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.75 }}
-        className="font-mono text-2xl font-semibold tracking-wide text-slate-50 sm:text-3xl"
-      >
-        Aryan Arora
-      </motion.h2>
+            <div className="space-y-2">
+              <Prompt command="cat role.txt" />
+              <p className="font-mono text-sm text-ice sm:text-base">{landing.role}</p>
+            </div>
 
-      <motion.p
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.9 }}
-        className="mt-3 font-mono text-xs uppercase tracking-[0.3em] text-slate-400 sm:text-sm"
-      >
-        Final year engineering student · VIT Vellore
-      </motion.p>
+            <div className="space-y-3">
+              <Prompt command="contact --email" />
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <a href={`mailto:${landing.email}`} className="btn btn-primary min-w-0 break-all">
+                  {landing.email}
+                </a>
+                <CopyButton value={landing.email} />
+              </div>
+            </div>
 
-      <motion.a
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 1.05 }}
-        href="mailto:aryanarora.connect@gmail.com"
-        className="panel panel-glow mt-10 rounded-full px-6 py-3 font-mono text-sm tracking-wide text-glow-cyan transition-colors hover:text-white"
-      >
-        aryanarora.connect@gmail.com
-      </motion.a>
-    </div>
+            <p aria-hidden="true" className="font-mono text-sm text-aurora">
+              $<span className="cursor" />
+            </p>
+          </div>
+        </TerminalWindow>
+      </div>
+    </main>
   );
 }
