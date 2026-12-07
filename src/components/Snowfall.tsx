@@ -10,23 +10,29 @@ type Flake = {
   speed: number;
   phase: number;
   alpha: number;
+  color: string;
 };
 
-// One flake per this many CSS pixels, clamped so the snowfall stays quiet on
-// every screen size.
-const AREA_PER_FLAKE = 14000;
-const MIN_FLAKES = 30;
-const MAX_FLAKES = 110;
+// Mostly white, tinted with the palette so the snow echoes the original
+// particle field.
+const COLORS = ["#ffffff", "#ffffff", "#ffffff", "#7dd3fc", "#7dd3fc", "#c4b5fd", "#e879f9"];
+
+// One flake per this many CSS pixels, clamped so phones stay light and large
+// monitors don't turn into a blizzard.
+const AREA_PER_FLAKE = 9000;
+const MIN_FLAKES = 45;
+const MAX_FLAKES = 170;
 
 function createFlake(width: number, height: number): Flake {
   const depth = Math.random(); // 0 = far, 1 = near
   return {
     x: Math.random() * width,
     y: Math.random() * height,
-    radius: 0.8 + depth * depth * 2.2,
-    speed: 10 + depth * 28, // px per second
+    radius: 0.6 + depth * depth * 2.4,
+    speed: 14 + depth * 42, // px per second
     phase: Math.random() * Math.PI * 2,
-    alpha: 0.35 + depth * 0.45,
+    alpha: 0.25 + depth * 0.6,
+    color: COLORS[Math.floor(Math.random() * COLORS.length)],
   };
 }
 
@@ -48,8 +54,8 @@ export default function Snowfall() {
 
     const draw = () => {
       context.clearRect(0, 0, width, height);
-      context.fillStyle = "#8fa6bc";
       for (const flake of flakes) {
+        context.fillStyle = flake.color;
         context.globalAlpha = flake.alpha;
         context.beginPath();
         context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
@@ -64,9 +70,9 @@ export default function Snowfall() {
       wind += (windTarget - wind) * Math.min(dt * 1.5, 1);
 
       for (const flake of flakes) {
-        flake.phase += dt * 0.7;
+        flake.phase += dt * 0.9;
         flake.y += flake.speed * dt;
-        flake.x += (Math.sin(flake.phase) * 8 + wind * flake.radius) * dt;
+        flake.x += (Math.sin(flake.phase) * 10 + wind * flake.radius) * dt;
 
         if (flake.y > height + 4) {
           flake.y = -4;
@@ -121,7 +127,7 @@ export default function Snowfall() {
 
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
-      windTarget = (event.clientX / window.innerWidth - 0.5) * 14;
+      windTarget = (event.clientX / window.innerWidth - 0.5) * 18;
     };
 
     const observer = new ResizeObserver(resize);
@@ -139,6 +145,5 @@ export default function Snowfall() {
     };
   }, []);
 
-  // Sits above the painted landscapes (-z-20) and behind all text.
-  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 h-full w-full" />;
+  return <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />;
 }

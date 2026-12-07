@@ -1,33 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Geist, Great_Vibes } from "next/font/google";
-import Snowfall from "@/components/Snowfall";
+import { Geist, Geist_Mono } from "next/font/google";
 import SnowToggle from "@/components/SnowToggle";
+import WinterBackground from "@/components/WinterBackground";
 import "./globals.css";
 
-const bodyFont = Geist({
-  variable: "--font-body",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const displayFont = Cormorant_Garamond({
-  variable: "--font-display",
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
-// Substitute for Edwardian Script ITC, which is a paid Monotype font and can't be
-// bundled here. Drop a licensed .woff2 into src/app/fonts and switch this to
-// next/font/local if you own the license — the --font-script variable is the hook.
-const craftedScript = Great_Vibes({
-  variable: "--font-script",
-  weight: "400",
-  subsets: ["latin"],
-});
-
-const title = "Aryan Arora — FPV · AI/ML · Security";
+const title = "Aryan Arora — Cyber Risk Analyst";
 const description =
-  "Aryan Arora — autonomous FPV systems, AI/ML, and offensive security. Silent in the network, autonomous in the air.";
+  "Aryan Arora — Cyber Risk Analyst working across VAPT, red teaming, SOC and UAS/drones. Silent in the network, autonomous in the air.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aryanarora.co"),
@@ -37,8 +26,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f3ee",
-  colorScheme: "light",
+  themeColor: "#030014",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -49,8 +38,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
-      className={`${bodyFont.variable} ${displayFont.variable} ${craftedScript.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
         {/*
@@ -74,7 +62,7 @@ export default function RootLayout({
         <meta name="referrer" content="strict-origin-when-cross-origin" />
       </head>
       <body className="flex min-h-full flex-col">
-        <Snowfall />
+        <WinterBackground />
         {children}
         <SnowToggle />
       </body>
