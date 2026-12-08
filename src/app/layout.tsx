@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 const title = "Aryan Arora — Cyber Risk Analyst at KPMG";
 const description =
-  "Aryan Arora — Cyber Risk Analyst at KPMG, ex Airbus India. VAPT, red teaming, SOC and DGCA licensed RPAS pilot.";
+  "Aryan Arora — Cyber Risk Analyst at KPMG. VAPT, red teaming, SOC and DGCA licensed RPAS pilot.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aryanarora.co"),
