@@ -1,47 +1,56 @@
+import LinkedInLink from "@/components/LinkedInLink";
 import { landing } from "@/lib/data";
-
-const delay = (seconds: number) => ({ animationDelay: `${seconds}s` });
 
 export default function Home() {
   return (
-    <main className="flex min-h-svh flex-1 flex-col items-center justify-center px-4 py-16 text-center sm:px-6 short:py-6">
-      <div className="rise frost mb-10 w-full max-w-md overflow-hidden rounded-full sm:mb-12 short:mb-5">
-        <p className="flex items-center justify-center gap-2.5 px-5 py-2.5 font-mono text-[10px] tracking-[0.12em] text-balance text-glow-amber uppercase sm:text-[11px]">
-          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-glow-amber" />
-          {landing.banner}
-        </p>
-        <div aria-hidden="true" className="h-0.5 overflow-hidden bg-glow-amber/15">
-          <div className="loader h-full w-2/7 bg-glow-amber" />
-        </div>
-      </div>
+    // The whole block is centred, so nothing drifts into a corner on wide or tall screens.
+    <main className="flex min-h-svh flex-1 flex-col items-center justify-center px-5 py-8 short:py-3">
+      <div className="rise w-full max-w-4xl">
+        <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-edge pb-5 short:pb-2">
+          <p className="text-lg font-semibold tracking-tight sm:text-xl">{landing.name}</p>
+          <p className="flex items-center gap-2.5 text-sm text-mute">
+            <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-glow-amber" />
+            {landing.status}
+          </p>
+        </header>
 
-      <h1
-        style={delay(0.1)}
-        className="rise headline max-w-5xl font-mono text-[clamp(1.9rem,7vw,4.25rem)] leading-[1.15] font-bold tracking-tight text-balance uppercase short:text-[clamp(1.6rem,min(7vw,9vh),3rem)]"
-      >
-        <span className="block">{landing.headline[0]}</span>
-        <span className="block">{landing.headline[1]}</span>
-      </h1>
+        <section className="py-9 sm:py-12 short:py-3">
+          <p className="flex flex-col gap-1 font-mono text-xs tracking-[0.16em] uppercase sm:flex-row sm:gap-3 sm:text-sm">
+            <span className="text-glow-cyan">{landing.role}</span>
+            <span aria-hidden="true" className="hidden text-mute sm:inline">
+              ·
+            </span>
+            <span className="text-mute">{landing.previously}</span>
+          </p>
 
-      <span
-        aria-hidden="true"
-        style={delay(0.2)}
-        className="rise my-8 block h-px w-40 bg-gradient-to-r from-transparent via-glow-cyan/70 to-transparent sm:my-10 sm:w-64 short:my-4"
-      />
+          <h1 className="headline mt-5 font-semibold short:mt-2">
+            <span>{landing.headline[0]}</span>
+            <span className="text-faint">{landing.headline[1]}</span>
+          </h1>
 
-      <div style={delay(0.3)} className="rise flex w-full flex-col items-center">
-        <h2 className="font-mono text-2xl font-semibold tracking-wide text-ink sm:text-3xl">{landing.name}</h2>
-        {/* One line on wider screens; two clean lines, no stray separator, on phones. */}
-        <p className="mt-3 flex flex-col gap-1 font-mono text-xs tracking-[0.2em] text-mute uppercase sm:flex-row sm:gap-3 sm:text-sm">
-          <span>{landing.role[0]}</span>
-          <span aria-hidden="true" className="hidden sm:inline">
-            ·
-          </span>
-          <span>{landing.role[1]}</span>
-        </p>
-        <a href={`mailto:${landing.email}`} className="btn mt-9 max-w-full break-all short:mt-4">
-          {landing.email}
-        </a>
+          <ul className="mt-6 space-y-1.5 border-l-2 border-glow-cyan/60 pl-4 text-sm font-medium sm:text-base short:mt-2 short:space-y-0 short:text-[13px]">
+            {landing.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+
+          <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-mute sm:text-base short:mt-2 short:max-w-none short:text-[13px]">
+            {landing.lead}
+          </p>
+
+          <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap short:mt-3">
+            <a href={`mailto:${landing.email}`} className="contact contact-main">
+              <span className="contact-label">Email</span>
+              <span className="break-all">{landing.email}</span>
+            </a>
+            <LinkedInLink username={landing.linkedin} className="contact">
+              <span className="contact-label">LinkedIn</span>
+              <span>{landing.linkedin}</span>
+            </LinkedInLink>
+          </div>
+        </section>
+
+        <footer className="border-t border-edge pt-5 font-mono text-xs text-mute short:pt-2">{landing.education}</footer>
       </div>
     </main>
   );

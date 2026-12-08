@@ -1,16 +1,15 @@
 @import "tailwindcss";
 
 /* Small phones and phones held sideways: tighten the page so it fits one screen. */
-@custom-variant short (@media (max-height: 620px));
+@custom-variant short (@media (max-height: 680px));
 
 /* The site's original deep-space palette — every colour comes from here. */
 :root {
   --night: #030014;
-  --night-soft: #0b0722;
   --ink: #f1f5f9;
-  --mute: #a3adc2;
-  --faint: #7f89a3;
-  --edge: rgba(148, 163, 184, 0.16);
+  --mute: #9aa5bd;
+  --faint: #8290ad;
+  --edge: rgba(148, 163, 184, 0.18);
   --glow-cyan: #7dd3fc;
   --glow-violet: #a855f7;
   --glow-amber: #fcd34d;
@@ -18,7 +17,6 @@
 
 @theme inline {
   --color-night: var(--night);
-  --color-night-soft: var(--night-soft);
   --color-ink: var(--ink);
   --color-mute: var(--mute);
   --color-faint: var(--faint);
@@ -43,6 +41,17 @@
     font-family: var(--font-sans);
   }
 
+  /* Soft violet and blue light in two corners, behind the moving dots. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -20;
+    background:
+      radial-gradient(90% 60% at 100% 0%, rgba(124, 58, 237, 0.2), transparent 60%),
+      radial-gradient(70% 50% at 0% 100%, rgba(56, 189, 248, 0.12), transparent 65%);
+  }
+
   :focus-visible {
     outline: 2px solid var(--glow-cyan);
     outline-offset: 3px;
@@ -55,121 +64,91 @@
 }
 
 @layer components {
-  .frost {
-    background: linear-gradient(180deg, rgba(18, 12, 48, 0.86), rgba(5, 2, 24, 0.9));
-    border: 1px solid var(--edge);
-    box-shadow:
-      0 0 0 1px rgba(168, 85, 247, 0.08),
-      0 20px 60px -20px rgba(125, 211, 252, 0.22);
+  /* Each headline line always stays on one line: the size follows the screen. */
+  .headline {
+    font-size: min(4.75rem, calc((100vw - 2.5rem) / 10.4), 9vh);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
   }
 
-  .btn {
+  .headline > span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .btn,
+  .contact {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
     justify-content: center;
-    border-radius: 999px;
-    border: 1px solid rgba(125, 211, 252, 0.4);
-    background: linear-gradient(180deg, rgba(34, 22, 82, 0.95), rgba(12, 7, 38, 0.95));
-    box-shadow: 0 14px 40px -18px rgba(125, 211, 252, 0.6);
-    padding: 0.65rem 1.4rem;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--glow-cyan);
+    gap: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--edge);
+    background: rgba(3, 0, 20, 0.78);
+    padding: 0.7rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 500;
     transition:
       border-color 0.2s ease,
-      color 0.2s ease;
+      background-color 0.2s ease;
   }
 
-  .btn:hover {
+  .btn:hover,
+  .contact:hover {
     border-color: var(--glow-cyan);
-    color: #ffffff;
   }
 
-  .headline {
-    background: linear-gradient(180deg, #ffffff 10%, #cffafe 45%, #22d3ee 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 24px rgba(125, 211, 252, 0.3));
+  .contact-main {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--night);
+  }
+
+  .contact-main:hover {
+    background: var(--glow-cyan);
+  }
+
+  .contact-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.65;
+  }
+
+  /* On the narrowest phones the label sits above the address. */
+  @media (max-width: 400px) {
+    .contact {
+      flex-direction: column;
+      gap: 0.15rem;
+      padding-block: 0.5rem;
+    }
+  }
+
+  @media (max-height: 680px) {
+    .contact {
+      min-height: 2.5rem;
+      padding-block: 0.35rem;
+    }
+  }
+
+  /* Phones held sideways. */
+  @media (max-height: 460px) {
+    .headline {
+      font-size: min(2.25rem, 8vh);
+    }
   }
 }
-
-/* ---------- Scenery ---------- */
-
-.sky {
-  background:
-    radial-gradient(120% 70% at 50% 108%, rgba(124, 58, 237, 0.3), transparent 60%),
-    linear-gradient(180deg, var(--night) 0%, #07031f 55%, #130b3a 100%);
-}
-
-.stars {
-  background-image:
-    radial-gradient(1px 1px at 20px 30px, rgba(255, 255, 255, 0.8), transparent 100%),
-    radial-gradient(1px 1px at 140px 90px, rgba(125, 211, 252, 0.7), transparent 100%),
-    radial-gradient(1.5px 1.5px at 230px 40px, rgba(232, 121, 249, 0.6), transparent 100%),
-    radial-gradient(1px 1px at 90px 180px, rgba(255, 255, 255, 0.45), transparent 100%),
-    radial-gradient(1px 1px at 270px 210px, rgba(168, 85, 247, 0.8), transparent 100%);
-  background-size: 310px 260px;
-  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 75%);
-  mask-image: linear-gradient(180deg, #000 30%, transparent 75%);
-}
-
-/* Faint blueprint grid for the technical feel. */
-.grid-lines {
-  background-image:
-    linear-gradient(rgba(125, 211, 252, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(125, 211, 252, 0.07) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(90% 70% at 50% 30%, #000, transparent 75%);
-  mask-image: radial-gradient(90% 70% at 50% 30%, #000, transparent 75%);
-}
-
-.aurora {
-  position: absolute;
-  top: -25vh;
-  left: -25vw;
-  width: 150vw;
-  height: 75vh;
-  background:
-    radial-gradient(40% 35% at 30% 55%, rgba(125, 211, 252, 0.14), transparent 70%),
-    radial-gradient(35% 28% at 62% 45%, rgba(168, 85, 247, 0.22), transparent 70%),
-    radial-gradient(30% 32% at 80% 62%, rgba(232, 121, 249, 0.14), transparent 70%);
-  animation: drift 24s ease-in-out infinite alternate;
-}
-
-/* ---------- Motion ---------- */
 
 .rise {
   animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.loader {
-  animation: sweep 2.2s ease-in-out infinite;
-}
-
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
-  }
-}
-
-@keyframes drift {
-  from {
-    transform: translate3d(-4vw, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(5vw, 4vh, 0) scale(1.08);
-  }
-}
-
-@keyframes sweep {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(350%);
+    transform: translateY(14px);
   }
 }
 

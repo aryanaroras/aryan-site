@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import SnowToggle from "@/components/SnowToggle";
-import WinterBackground from "@/components/WinterBackground";
+import MovingDots from "@/components/MovingDots";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,9 +13,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const title = "Aryan Arora — Cyber Risk Analyst";
+const title = "Aryan Arora — Cyber Risk Analyst at KPMG";
 const description =
-  "Aryan Arora — Cyber Risk Analyst working across VAPT, red teaming, SOC and UAS/drones. Silent in the network, autonomous in the air.";
+  "Aryan Arora — Cyber Risk Analyst at KPMG, ex Airbus India. VAPT, red teaming, SOC and DGCA licensed RPAS pilot.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aryanarora.co"),
@@ -62,9 +61,8 @@ export default function RootLayout({
         <meta name="referrer" content="strict-origin-when-cross-origin" />
       </head>
       <body className="flex min-h-full flex-col">
-        <WinterBackground />
+        <MovingDots />
         {children}
-        <SnowToggle />
       </body>
     </html>
   );
